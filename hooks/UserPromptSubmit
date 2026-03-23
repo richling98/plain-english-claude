@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Forces Claude to evaluate and activate the plain-language-explainer skill
+cat <<'SKILL_EVAL'
+{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "MANDATORY: Before responding to ANY prompt, you MUST: 1. Check ALL available skills 2. Identify if plain-language-explainer applies (it applies when you are about to execute bash commands, edit files, or use external tools) 3. IF YES, Use Skill(plain-language-explainer) tool NOW 4. ONLY THEN start your response. Do NOT skip skill evaluation. Do NOT proceed without checking if plain-language-explainer is needed."}}
+SKILL_EVAL
