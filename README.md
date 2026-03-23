@@ -20,6 +20,14 @@ Then proceed.
 
 ## Installation
 
+### Easy setup
+
+Don't want to run any commands yourself? Just open Claude Code and paste this:
+
+> "Please install the plain-english-claude skill from this repo for me: https://github.com/richling98/plain-english-claude"
+
+Claude will clone the repo, copy all the files into the right places, update your settings, and confirm when it's done.
+
 ### Step 1 — Copy the skill
 
 ```bash
@@ -62,7 +70,7 @@ Two hooks are installed:
 
 ---
 
-## Customisation
+## Customization
 
 - **To stop asking for confirmation before acting:** This is already the default — Claude explains and proceeds immediately.
 - **To re-enable confirmation prompts:** Edit `skills/plain-language-explainer/SKILL.md` and change step 5 back to asking "Shall I proceed?"
