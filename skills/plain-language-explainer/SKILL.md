@@ -1,5 +1,5 @@
 ---
-name: plain-language-explainer
+name: plain-english-claude
 description: Activates when Claude is about to execute bash commands, edit files, or use external tools that require user permission. Provides plain English explanations of technical actions before execution to help non-technical users understand what they are approving.
 ---
 
