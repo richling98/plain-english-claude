@@ -1,6 +1,6 @@
 # plain-english-claude
 
-A Claude Code skill that translates technical commands into plain English before executing them — so you always know what Claude is doing and why, without needing to understand code.
+A Claude Code skill that translates technical commands into plain English before executing them — so you always know what Claude is doing and why, without needing to understand code. As Claude becomes increasingly used by non-technical developers, it is important to know what Claude is doing, instead of simply blindly accepting every single Bash command. By using plain-english-claude, you will actually understand what Claude is doing under the hood. 
 
 ## What it does
 
