@@ -1,6 +1,6 @@
 # plain-english-claude
 
-A Claude Code skill that translates technical commands into plain English before executing them — so you always know what Claude is doing and why, without needing to understand code. As Claude becomes increasingly used by non-technical developers, it is important to know what Claude is doing, instead of simply blindly accepting every single Bash command. By using plain-english-claude, you will actually understand what Claude is doing under the hood. 
+A tool that makes Claude explain every command, file edit, and tool use in plain English before acting — so you always know what Claude is doing and why, without needing to understand code. As Claude becomes increasingly used by non-technical developers, it is important to know what Claude is doing, instead of simply blindly accepting every single Bash command. By using plain-english-claude, you will actually understand what Claude is doing under the hood.
 
 ## What it does
 
@@ -24,17 +24,19 @@ Then proceed.
 
 Don't want to run any commands yourself? Just open Claude Code and paste this:
 
-> "Please install the plain-english-claude skill from this repo for me: https://github.com/richling98/plain-english-claude"
+> "Please install plain-english-claude from this repo for me: https://github.com/richling98/plain-english-claude"
 
 Claude will clone the repo, copy all the files into the right places, update your settings, and confirm when it's done.
 
-### Step 1 — Copy the skill
+### Step 1 — Copy CLAUDE.md
 
 ```bash
-cp -r skills/plain-language-explainer ~/.claude/skills/
+cp CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
-This copies the skill into Claude's skills folder so Claude knows it exists.
+This is the most important file. It puts the plain-English explanation rules directly into Claude's memory for every session — no skill invocation needed.
+
+> If you already have a `~/.claude/CLAUDE.md`, append the contents of this file to it rather than replacing it.
 
 ### Step 2 — Copy the hooks
 
@@ -45,7 +47,7 @@ chmod +x ~/.claude/hooks/UserPromptSubmit
 chmod +x ~/.claude/hooks/PreToolUseBash
 ```
 
-This installs two small scripts that automatically remind Claude to explain things before acting.
+This installs two small scripts that reinforce the explanation rules before every message and every terminal command.
 
 ### Step 3 — Update your Claude settings
 
@@ -61,20 +63,22 @@ Close and reopen Claude Code (or start a new session) for the changes to take ef
 
 ## How it works
 
-Two hooks are installed:
+The behavior is guaranteed by three layers:
 
-| Hook | When it fires | What it does |
-|------|--------------|--------------|
-| `UserPromptSubmit` | Every time you send a message | Reminds Claude to check if an explanation is needed |
-| `PreToolUse (Bash)` | Every time Claude runs a terminal command | Forces Claude to translate that specific command to plain English first |
+| Layer | What it is | What it does |
+|-------|-----------|--------------|
+| `CLAUDE.md` | Persistent instructions | Loaded into Claude's context every session — Claude always knows the explanation rules without being told |
+| `UserPromptSubmit` hook | Fires on every message | Reinforces the rule before Claude starts responding |
+| `PreToolUse (Bash)` hook | Fires before every terminal command | Injects the specific command and requires a plain-English translation |
+
+The key improvement over a skill-based approach: **nothing needs to be "called"**. `CLAUDE.md` instructions are always active, so Claude cannot forget or skip them the way it could forget to invoke a skill.
 
 ---
 
 ## Customization
 
-- **To stop asking for confirmation before acting:** This is already the default — Claude explains and proceeds immediately.
-- **To re-enable confirmation prompts:** Edit `skills/plain-language-explainer/SKILL.md` and change step 5 back to asking "Shall I proceed?"
-- **To disable the skill:** Delete or rename `~/.claude/hooks/UserPromptSubmit` and `~/.claude/hooks/PreToolUseBash`.
+- **To re-enable confirmation prompts:** Edit `CLAUDE.md` and change the rule to ask "Shall I proceed?" instead of proceeding immediately.
+- **To disable:** Delete or rename `~/.claude/CLAUDE.md` (the rules), and optionally remove the hooks.
 
 ---
 
@@ -82,13 +86,7 @@ Two hooks are installed:
 
 ```
 plain-english-claude/
-├── skills/
-│   └── plain-language-explainer/
-│       ├── SKILL.md                          # The skill instructions Claude follows
-│       ├── references/
-│       │   └── command-translations.md       # Plain-English translations for common commands
-│       └── scripts/
-│           └── explainer.py                  # Helper script for command explanations
+├── CLAUDE.md                                 # Plain-English rules — loaded into every Claude session
 ├── hooks/
 │   ├── UserPromptSubmit                      # Fires on every message you send
 │   └── PreToolUseBash                        # Fires before every terminal command
