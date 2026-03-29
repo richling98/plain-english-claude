@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Reminds Claude of the plain-English explanation rule on every prompt.
-# The full instructions live in CLAUDE.md; this is a lightweight reinforcement.
+# Reminds Claude to explain file edits and external tool use in plain English.
+# Bash command translations are handled automatically by the PreToolUseBash hook
+# (which calls the Anthropic API directly), so no reminder is needed for those.
 cat <<'EOF'
-{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Remember: before running any bash command, editing any file, or using any external tool, briefly explain what you are about to do in plain English (one or two sentences). Mention any permanent or hard-to-reverse effects. Then proceed immediately without asking for confirmation."}}
+{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Remember: before editing any file or using any external tool, briefly explain what you are about to do in plain English (one sentence). Mention any permanent or hard-to-reverse effects. Then proceed immediately."}}
 EOF

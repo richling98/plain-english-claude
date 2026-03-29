@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-# Intercepts every Bash command and injects a plain-English translation reminder
-CMD=$(jq -r '.tool_input.command')
-MSG="IMPORTANT: Before executing this bash command, you MUST translate it into plain English for the user and explain what it will do and any risks. The command is: $CMD"
-jq -n --arg msg "$MSG" '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": $msg}}'
+# Reads the bash command from stdin, calls the Anthropic API via explain_command.py
+# to translate it into plain English, and outputs a systemMessage that Claude Code
+# renders as a visible banner before the permission dialog.
+set -euo pipefail
+
+INPUT=$(cat)
+CMD=$(echo "$INPUT" | jq -r '.tool_input.command // ""')
+
+exec python3 ~/.claude/hooks/explain_command.py "$CMD"
