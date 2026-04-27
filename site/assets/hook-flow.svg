@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 720 420">
+  <title>Hook flow illustration</title>
+  <rect width="720" height="420" rx="22" fill="#ffffff"/>
+  <rect x="36" y="52" width="172" height="112" rx="12" fill="#f3f6f0" stroke="#dbe2d6" stroke-width="2"/>
+  <rect x="274" y="52" width="172" height="112" rx="12" fill="#eef7f1" stroke="#86b79f" stroke-width="2"/>
+  <rect x="512" y="52" width="172" height="112" rx="12" fill="#fff7e6" stroke="#f2b84b" stroke-width="2"/>
+  <text x="72" y="105" fill="#17211b" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Prompt</text>
+  <text x="302" y="105" fill="#17211b" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Hook</text>
+  <text x="540" y="105" fill="#17211b" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">Explain</text>
+  <path d="M226 108h32" stroke="#19735a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 91l17 17-17 17" fill="none" stroke="#19735a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M464 108h32" stroke="#19735a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M488 91l17 17-17 17" fill="none" stroke="#19735a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="232" width="572" height="110" rx="16" fill="#102822"/>
+  <text x="112" y="288" fill="#eaf8ef" font-family="SFMono-Regular, Consolas, monospace" font-size="22">git push --force</text>
+  <text x="112" y="322" fill="#8ee8b7" font-family="Inter, Arial, sans-serif" font-size="18">Overwrite the remote branch with your local version.</text>
+  <path d="M154 178c36 32 74 48 114 48h188c40 0 78-16 114-48" fill="none" stroke="#dbe2d6" stroke-width="4" stroke-linecap="round"/>
+</svg>

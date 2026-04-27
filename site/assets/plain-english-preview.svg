@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 760 520">
+  <title>Plain English command preview</title>
+  <rect width="760" height="520" rx="24" fill="#f3f6f0"/>
+  <rect x="44" y="48" width="672" height="424" rx="18" fill="#102822"/>
+  <circle cx="82" cy="82" r="8" fill="#f26d5b"/>
+  <circle cx="110" cy="82" r="8" fill="#f2b84b"/>
+  <circle cx="138" cy="82" r="8" fill="#6ac58d"/>
+  <text x="72" y="150" fill="#8ee8b7" font-family="SFMono-Regular, Consolas, monospace" font-size="30">$ rm -rf temp/</text>
+  <path d="M78 202h604" stroke="#2f5d4d" stroke-width="2"/>
+  <rect x="72" y="244" width="616" height="154" rx="14" fill="#f8fff9"/>
+  <text x="108" y="302" fill="#17211b" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">Plain-English translation</text>
+  <text x="108" y="350" fill="#56645c" font-family="Inter, Arial, sans-serif" font-size="24">Delete the temp folder and everything</text>
+  <text x="108" y="384" fill="#56645c" font-family="Inter, Arial, sans-serif" font-size="24">inside it permanently.</text>
+  <path d="M604 139l44 44 44-44" fill="none" stroke="#f2b84b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

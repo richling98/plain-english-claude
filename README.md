@@ -2,6 +2,14 @@
 
 A Claude Code skill that translates technical commands into plain English before executing them — so you always know what Claude is doing and why, without needing to understand code. As Claude becomes increasingly used by non-technical developers, it is important to know what Claude is doing, instead of simply blindly accepting every single Bash command. By using plain-english-claude, you will actually understand what Claude is doing under the hood. 
 
+## Static site
+
+A one-page static overview lives in `site/`. Preview it locally with:
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
 ## What it does
 
 Whenever Claude is about to run a command, edit a file, or use a tool, it first explains what it's about to do in everyday language — like having a translator sitting next to you while Claude works.
